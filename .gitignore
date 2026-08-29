@@ -1,0 +1,19 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Dataset
+data/
+
+# Model checkpoints
+models/*.pth
+models/*.pt
+
+# Experiment outputs
+results/
+
+# macOS
+.DS_Store
