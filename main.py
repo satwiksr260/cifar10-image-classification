@@ -3,25 +3,36 @@ import torch
 from src.dataset import load_cifar10,CLASSES
 from models.cnn import CNN
 from src.dataloader import create_dataloaders
-train_dataset,test_dataset = load_cifar10()
+from src.train import train
+from src.evaluation import evaluate
+from models.ResNet import ResNet18
+from src.results import generate_results
 
-train_loader,test_loader = create_dataloaders(train_dataset,test_dataset)
+def main():
+    train_dataset,test_dataset = load_cifar10()
+
+    train_loader,test_loader = create_dataloaders(train_dataset,test_dataset)
+
+    device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+
+    '''images,labels = next(iter(train_loader))'''
+
+    '''print("Images : ", images.shape)
+    print("Labels : ", labels.shape)'''
 
 
-images,labels = next(iter(train_loader))
+    """fig,axes = plt.subplots(2,5,figsize=(10,5))"""
 
-print("Images : ", images.shape)
-print("Labels : ", labels.shape)
+    model = ResNet18()
 
+    model.load_state_dict(torch.load("models/resnet18_cifar10.pth",map_location=device))
 
-"""fig,axes = plt.subplots(2,5,figsize=(10,5))
-
-model = CNN()
-x = torch.randn(4,3,32,32)
-output = model(x)
-print(output.shape)"""
+    accuracy,labels,predictions = evaluate(model,test_loader,device)
+    generate_results(labels,predictions)
 
 
+if __name__ == "__main__" : 
+    main()
 
 '''for i in range(10):
     image,label = train_dataset[i]
